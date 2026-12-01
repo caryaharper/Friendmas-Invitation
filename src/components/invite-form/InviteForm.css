@@ -1,5 +1,7 @@
 .form-container {
-    margin: auto;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
     padding: 2.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.07);
@@ -9,16 +11,70 @@
     text-align: left;
 }
 
-.invite-form {
+.add-guest-button-container {
+    display: flex;
+    justify-content: space-between;
     gap: var(--standard-gap)
+}
+
+.space-end {
+    justify-content: end;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.invite-form {
+    max-height: 100%;
+    overflow: auto;
+    gap: var(--standard-gap)
+}
+
+.inputs-container {
+    max-height: 100%;
+    overflow: auto;
 }
 
 .controls {
     gap: var(--standard-gap);
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.control-label {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
 }
 
 .control {
     align-items: flex-start;
+}
+
+.control input {
+  padding: 12px 20px;
+  border: 1px solid #d0d0d0;
+  background-color: #f9f9f9;
+  /* This creates the pill shape */
+  border-radius: 50px; 
+}
+
+/* smaller than a tablet */
+@media screen and (max-width: 767px) {
+    .input-container {
+        flex-direction: column;
+        /* align-items: center; */
+    }
+
+    .control-label {
+        width: 100%;
+    }
+
+    /* subtract a bit more than the side padding */
+    .control input {
+        width: calc(100% - 45px)
+    }
 }
 
 .end-buttons {
