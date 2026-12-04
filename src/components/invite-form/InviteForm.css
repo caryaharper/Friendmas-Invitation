@@ -56,8 +56,8 @@
   padding: 12px 20px;
   border: 1px solid #d0d0d0;
   background-color: #f9f9f9;
-  /* This creates the pill shape */
   border-radius: 50px; 
+  color: black
 }
 
 /* smaller than a tablet */
