@@ -58,7 +58,13 @@ export const InviteForm = () => {
     console.log(formControls);
 
     try {
-      const res = await fetch("http://localhost:3000");
+      const res = await fetch("http://localhost:3000/api/send-email", {
+        headers: {
+          "Content-Type": "application/json"
+        },
+        method: "POST",
+        body: JSON.stringify(formControls)
+      });
 
       if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
 
